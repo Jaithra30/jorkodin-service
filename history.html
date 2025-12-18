@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>History</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <h1>Jorkodin Service</h1>
+</header>
+
+<main class="app-content" id="historyList">
+  <div class="card">Loading order history...</div>
+</main>
+
+<nav class="bottom-nav">
+  <a href="index.html">Home</a>
+  <a href="tickets.html">Tickets</a>
+  <a href="settings.html">Settings</a>
+</nav>
+
+<script type="module">
+import { db } from "./js/firebase.js";
+import { collection, getDocs, query, where }
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const user = JSON.parse(localStorage.getItem("user"));
+const q = query(
+  collection(db, "orders"),
+  where("userId", "==", user.uid)
+);
+
+const snap = await getDocs(q);
+let html = "";
+
+snap.forEach(doc => {
+  const d = doc.data();
+  html += `
+    <div class="card">
+      <strong>${d.service}</strong><br>
+      Status: ${d.status}<br>
+      ${d.address.city}
+    </div>
+  `;
+});
+
+document.getElementById("historyList").innerHTML =
+  html || "<div class='card'>No order history</div>";
+</script>
+
+</body>
+</html>

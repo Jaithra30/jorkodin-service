@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <h1 id="pageTitle"></h1>
+</header>
+
+<main class="app-content">
+  <div class="card" onclick="bookService('Plumber')">Plumber</div>
+  <div class="card" onclick="bookService('Electrician')">Electrician</div>
+  <div class="card" onclick="bookService('AC Repair')">AC Repair</div>
+  <div class="card" onclick="bookService('Cook')">Cook</div>
+  <div class="card" onclick="bookService('Cleaner')">Cleaner</div>
+  <div class="card" onclick="bookService('Painter')">Painter</div>
+  <div class="card" onclick="bookService('Carpenter')">Carpenter</div>
+</main>
+
+<nav class="bottom-nav">
+  <a href="index.html">Home</a>
+  <a href="tickets.html">Tickets</a>
+  <a href="settings.html">Settings</a>
+</nav>
+
+<script src="js/title.js"></script>
+<script>
+function bookService(service){
+  localStorage.setItem("selectedService", service);
+  location.href = "add-ticket.html";
+}
+</script>
+
+</body>
+</html>

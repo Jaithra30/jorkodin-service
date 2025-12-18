@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Tickets - Jorkodin Service</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <h1>Jorkodin Service</h1>
+</header>
+
+<main class="app-content" id="ticketList">
+  <div class="card">Loading your service tickets...</div>
+</main>
+
+<nav class="bottom-nav">
+  <a href="index.html">Home</a>
+  <a href="services.html">Services</a>
+  <a href="history.html">History</a>
+</nav>
+
+<script type="module">
+  import { db } from "./js/firebase.js";
+  import { collection, getDocs, query, where }
+  from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  if (!user) {
+    location.href = "login.html";
+  }
+
+  const q = query(
+    collection(db, "orders"),
+    where("userId", "==", user.uid)
+  );
+
+  const snap = await getDocs(q);
+  let html = "";
+
+  snap.forEach(doc => {
+    const d = doc.data();
+    if (d.status !== "Completed") {
+      html += `
+        <div class="card">
+          <strong>${d.service}</strong><br>
+          Status: ${d.status}<br>
+          ${d.address.city}
+        </div>
+      `;
+    }
+  });
+
+  document.getElementById("ticketList").innerHTML =
+    html || "<div class='card'>No active tickets found</div>";
+</script>
+
+</body>
+</html>

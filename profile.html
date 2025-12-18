@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <h1>Jorkodin Service</h1>
+</header>
+
+<main class="app-content">
+
+  <div class="card" style="text-align:center;">
+    <img id="userPhoto" style="width:90px;border-radius:50%;margin-bottom:10px;">
+    <h3 id="userName"></h3>
+    <p id="userEmail"></p>
+  </div>
+
+  <div class="card">
+    <strong>Total Orders</strong>
+    <p id="orderCount">Loading...</p>
+  </div>
+
+</main>
+
+<nav class="bottom-nav">
+  <a href="index.html">Home</a>
+  <a href="tickets.html">Tickets</a>
+  <a href="settings.html">Settings</a>
+</nav>
+
+<script type="module">
+import { db } from "./js/firebase.js";
+import { collection, getDocs, query, where }
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const user = JSON.parse(localStorage.getItem("user"));
+
+if (!user) location.href = "login.html";
+
+document.getElementById("userName").innerText = user.displayName;
+document.getElementById("userEmail").innerText = user.email;
+document.getElementById("userPhoto").src = user.photoURL;
+
+const q = query(
+  collection(db, "orders"),
+  where("userId", "==", user.uid)
+);
+
+const snap = await getDocs(q);
+document.getElementById("orderCount").innerText = snap.size;
+</script>
+
+</body>
+</html>

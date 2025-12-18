@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Service</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <h1 id="pageTitle"></h1>
+</header>
+
+<main class="app-content">
+
+  <div class="card">
+    <p><strong>Service:</strong> <span id="serviceName"></span></p>
+  </div>
+
+  <input id="house" placeholder="House / Flat No">
+  <input id="area" placeholder="Area / Locality">
+  <input id="city" placeholder="City">
+  <input id="pincode" placeholder="Pincode">
+
+  <textarea id="desc" placeholder="Describe the problem"></textarea>
+
+  <button class="action-btn" onclick="placeOrder()">
+    Place Service Order
+  </button>
+
+</main>
+
+<nav class="bottom-nav">
+  <a href="index.html">Home</a>
+  <a href="services.html">Services</a>
+  <a href="tickets.html">Tickets</a>
+</nav>
+
+<script src="js/title.js"></script>
+<script>
+  document.getElementById("serviceName").innerText =
+    localStorage.getItem("selectedService");
+</script>
+<script type="module" src="js/order.js"></script>
+
+</body>
+</html>

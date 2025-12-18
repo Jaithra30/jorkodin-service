@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Jorkodin Service</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <h1>Jorkodin Service</h1>
+</header>
+
+<main class="app-content">
+
+  <div class="card" style="text-align:center;">
+    <p style="font-weight:600; margin-bottom:12px;">
+      Login to book home services
+    </p>
+
+    <button class="action-btn" onclick="googleLogin()">
+      Sign in with Google
+    </button>
+  </div>
+
+</main>
+
+<nav class="bottom-nav">
+  <a href="index.html">Home</a>
+  <a href="services.html">Services</a>
+  <a href="settings.html">Settings</a>
+</nav>
+
+<!-- Google Auth -->
+<script type="module" src="js/auth.js"></script>
+
+</body>
+</html>
